@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramy Gad — Digital Business Card</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --header-bg: #162a45;
+      --primary: #1a5ba6;
+      --primary-hover: #154a8a;
+      --secondary-bg: #f1f5f9;
+      --secondary-hover: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #cbd5e1;
+      --border: #e2e8f0;
+      --icon-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2f7 0%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-header {
+      background: var(--header-bg);
+      color: #ffffff;
+      padding: 36px 32px 32px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+
+    .name {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .company-sub {
+      font-size: 15px;
+      color: var(--text-light);
+    }
+
+    .card-body {
+      padding: 28px 28px 24px;
+    }
+
+    .intro {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-bg);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .details {
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .detail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--icon-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .detail-text {
+      min-width: 0;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <div class="eyebrow">Digital Business Card</div>
+      <h1 class="name">Ramy Gad</h1>
+      <div class="title">Senior Service Advisor</div>
+      <div class="company-sub">Al Rostamani Trading Company</div>
+    </header>
+
+    <section class="card-body">
+      <p class="intro">
+        Thank you for connecting. Save my contact details or reach me directly using the options below.
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="saveContact()">Save Contact</button>
+        <a class="btn btn-secondary" href="https://wa.me/971501413179" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <div class="details">
+        <a class="detail-item" href="tel:+971501413179">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+            </svg>
+          </div>
+          <div class="detail-text">
+            <div class="detail-label">Mobile</div>
+            <div class="detail-value">+971 50 141 3179</div>
+          </div>
+        </a>
+
+        <a class="detail-item" href="mailto:ramy.gad@alrostamanigroup.ae">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M22 6l-10 7L2 6"/>
+            </svg>
+          </div>
+          <div class="detail-text">
+            <div class="detail-label">Email</div>
+            <div class="detail-value">ramy.gad@alrostamanigroup.ae</div>
+          </div>
+        </a>
+
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+              <path d="M9 22v-4h6v4"/>
+              <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+            </svg>
+          </div>
+          <div class="detail-text">
+            <div class="detail-label">Company</div>
+            <div class="detail-value">Al Rostamani Trading Company</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">Ramy Gad &middot; UAE</footer>
+    </section>
+  </main>
+
+  <script>
+    function saveContact() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Gad;Ramy;;;",
+        "FN:Ramy Gad",
+        "ORG:Al Rostamani Trading Company",
+        "TITLE:Senior Service Advisor",
+        "TEL;TYPE=CELL:+971501413179",
+        "EMAIL;TYPE=WORK:ramy.gad@alrostamanigroup.ae",
+        "ADR;TYPE=WORK:;;;;;;UAE",
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Ramy_Gad.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
